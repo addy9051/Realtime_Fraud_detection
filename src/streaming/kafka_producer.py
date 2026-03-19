@@ -93,7 +93,7 @@ class TransactionProducer:
         Returns:
             True if successfully sent (or dry-run), False on error.
         """
-        event = TransactionEvent(
+        _event = TransactionEvent(
             payload=transaction,
             source="paysim",
         )
