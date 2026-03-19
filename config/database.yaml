@@ -1,0 +1,22 @@
+# Database Configuration
+# ======================
+
+postgresql:
+  host: "localhost"
+  port: 5432
+  database: "aml_db"
+  username: "aml_user"
+  password: "aml_secure_pass_2024"
+  pool_size: 10
+  max_overflow: 20
+  echo: false  # Set true for SQL debug logging
+  url: "postgresql+asyncpg://aml_user:aml_secure_pass_2024@localhost:5432/aml_db"
+  sync_url: "postgresql+psycopg2://aml_user:aml_secure_pass_2024@localhost:5432/aml_db"
+
+neo4j:
+  uri: "bolt://localhost:7687"
+  username: "neo4j"
+  password: "aml_neo4j_2024"
+  database: "neo4j"
+  max_connection_pool_size: 50
+  connection_timeout: 30

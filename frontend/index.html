@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AML Shield — Anti-Money Laundering Dashboard</title>
+    <meta name="description" content="Real-time Anti-Money Laundering transaction scoring and alert management dashboard">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ─── Sidebar ─────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">🛡️</div>
+            <div>
+                <h1 class="brand-name">AML Shield</h1>
+                <span class="brand-tag">v1.0.0</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-view="dashboard" id="nav-dashboard">
+                <span class="nav-icon">📊</span> Dashboard
+            </a>
+            <a href="#" class="nav-item" data-view="scoring" id="nav-scoring">
+                <span class="nav-icon">⚡</span> Score Transaction
+            </a>
+            <a href="#" class="nav-item" data-view="alerts" id="nav-alerts">
+                <span class="nav-icon">🚨</span> Alerts
+                <span class="badge" id="alerts-badge">0</span>
+            </a>
+            <a href="#" class="nav-item" data-view="analytics" id="nav-analytics">
+                <span class="nav-icon">📈</span> Analytics
+            </a>
+            <a href="#" class="nav-item" data-view="settings" id="nav-settings">
+                <span class="nav-icon">⚙️</span> Settings
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="api-status" id="api-status">
+                <span class="status-dot offline"></span>
+                <span>API Offline</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ─── Main Content ────────────────────────────────────── -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="menu-toggle" id="menu-toggle">☰</button>
+                <h2 class="page-title" id="page-title">Dashboard</h2>
+            </div>
+            <div class="top-bar-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search transactions..." id="global-search">
+                </div>
+                <div class="user-info">
+                    <div class="avatar">A</div>
+                    <span>Analyst</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ─── Dashboard View ─────────────────────────────── -->
+        <section class="view active" id="view-dashboard">
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon blue">📊</div>
+                    <div class="kpi-content">
+                        <span class="kpi-value" id="kpi-scored">0</span>
+                        <span class="kpi-label">Transactions Scored</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon amber">🚨</div>
+                    <div class="kpi-content">
+                        <span class="kpi-value" id="kpi-alerts">0</span>
+                        <span class="kpi-label">Active Alerts</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon red">🚫</div>
+                    <div class="kpi-content">
+                        <span class="kpi-value" id="kpi-blocked">0</span>
+                        <span class="kpi-label">Blocked</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon green">✅</div>
+                    <div class="kpi-content">
+                        <span class="kpi-value" id="kpi-avg-score">0</span>
+                        <span class="kpi-label">Avg Risk Score</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Alerts & Risk Chart -->
+            <div class="dashboard-grid">
+                <div class="card chart-card">
+                    <h3 class="card-title">Risk Score Distribution</h3>
+                    <div class="chart-container" id="risk-chart">
+                        <div class="bar-chart" id="risk-bars"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Recent Transactions</h3>
+                    <div class="recent-list" id="recent-transactions">
+                        <div class="empty-state">No transactions scored yet</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Score Transaction View ─────────────────────── -->
+        <section class="view" id="view-scoring">
+            <div class="scoring-layout">
+                <!-- Input Form -->
+                <div class="card scoring-form-card">
+                    <h3 class="card-title">Score a Transaction</h3>
+                    <form id="scoring-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="tx-id">Transaction ID</label>
+                                <input type="text" id="tx-id" placeholder="TX-001" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tx-amount">Amount ($)</label>
+                                <input type="number" id="tx-amount" placeholder="10000" min="0.01" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tx-sender">Sender ID</label>
+                                <input type="text" id="tx-sender" placeholder="C0001" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tx-receiver">Receiver ID</label>
+                                <input type="text" id="tx-receiver" placeholder="M0001" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tx-type">Transaction Type</label>
+                                <select id="tx-type" required>
+                                    <option value="TRANSFER">TRANSFER</option>
+                                    <option value="CASH_OUT">CASH_OUT</option>
+                                    <option value="CASH_IN">CASH_IN</option>
+                                    <option value="PAYMENT">PAYMENT</option>
+                                    <option value="DEBIT">DEBIT</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tx-country">Country Code</label>
+                                <input type="text" id="tx-country" placeholder="US" maxlength="3">
+                            </div>
+                            <div class="form-group">
+                                <label for="tx-sender-bal">Sender Old Balance</label>
+                                <input type="number" id="tx-sender-bal" placeholder="50000" min="0" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="tx-sender-new-bal">Sender New Balance</label>
+                                <input type="number" id="tx-sender-new-bal" placeholder="35000" min="0" value="0">
+                            </div>
+                        </div>
+                        <div class="form-row-checks">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="tx-pep"> PEP (Politically Exposed Person)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="tx-sanctioned"> Sanctioned Entity
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="score-btn">
+                            ⚡ Score Transaction
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Result Panel -->
+                <div class="card scoring-result-card" id="score-result-card" style="display:none">
+                    <h3 class="card-title">Risk Assessment</h3>
+                    <div class="risk-gauge-container">
+                        <div class="risk-gauge" id="risk-gauge">
+                            <svg viewBox="0 0 200 120" class="gauge-svg">
+                                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="var(--surface-3)" stroke-width="16" stroke-linecap="round"/>
+                                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gaugeGradient)" stroke-width="16" stroke-linecap="round" id="gauge-fill" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                                <defs>
+                                    <linearGradient id="gaugeGradient">
+                                        <stop offset="0%" stop-color="#22c55e"/>
+                                        <stop offset="40%" stop-color="#eab308"/>
+                                        <stop offset="70%" stop-color="#f97316"/>
+                                        <stop offset="100%" stop-color="#ef4444"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="gauge-value" id="gauge-value">0</div>
+                            <div class="gauge-label" id="gauge-label">—</div>
+                        </div>
+                    </div>
+                    <div class="result-details" id="result-details"></div>
+                    <div class="result-actions" id="result-actions"></div>
+                    <div class="result-flags" id="result-flags"></div>
+                    <div class="result-models" id="result-models"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Alerts View ────────────────────────────────── -->
+        <section class="view" id="view-alerts">
+            <div class="alerts-header">
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="CRITICAL">Critical</button>
+                    <button class="filter-btn" data-filter="HIGH">High</button>
+                    <button class="filter-btn" data-filter="MEDIUM">Medium</button>
+                </div>
+            </div>
+            <div class="alerts-list" id="alerts-list">
+                <div class="empty-state">No alerts yet — score some transactions!</div>
+            </div>
+        </section>
+
+        <!-- ─── Analytics View ─────────────────────────────── -->
+        <section class="view" id="view-analytics">
+            <div class="analytics-grid">
+                <div class="card">
+                    <h3 class="card-title">Risk Tier Distribution</h3>
+                    <div class="tier-bars" id="tier-bars">
+                        <div class="tier-row"><span class="tier-label">CRITICAL</span><div class="tier-bar-track"><div class="tier-bar critical" id="bar-critical" style="width:0%"></div></div><span class="tier-count" id="count-critical">0</span></div>
+                        <div class="tier-row"><span class="tier-label">HIGH</span><div class="tier-bar-track"><div class="tier-bar high" id="bar-high" style="width:0%"></div></div><span class="tier-count" id="count-high">0</span></div>
+                        <div class="tier-row"><span class="tier-label">MEDIUM</span><div class="tier-bar-track"><div class="tier-bar medium" id="bar-medium" style="width:0%"></div></div><span class="tier-count" id="count-medium">0</span></div>
+                        <div class="tier-row"><span class="tier-label">LOW</span><div class="tier-bar-track"><div class="tier-bar low" id="bar-low" style="width:0%"></div></div><span class="tier-count" id="count-low">0</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Rule Trigger Frequency</h3>
+                    <div class="rule-list" id="rule-frequency">
+                        <div class="empty-state">No rules triggered yet</div>
+                    </div>
+                </div>
+                <div class="card wide">
+                    <h3 class="card-title">Model Performance Comparison</h3>
+                    <div class="model-bars" id="model-comparison">
+                        <div class="empty-state">Score transactions to see model comparisons</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Settings View ──────────────────────────────── -->
+        <section class="view" id="view-settings">
+            <div class="settings-grid">
+                <div class="card">
+                    <h3 class="card-title">API Configuration</h3>
+                    <div class="form-group">
+                        <label for="api-url">API Base URL</label>
+                        <input type="text" id="api-url" value="http://localhost:8000">
+                    </div>
+                    <div class="form-group">
+                        <label for="api-key-input">API Key (X-API-Key)</label>
+                        <input type="password" id="api-key-input" placeholder="Leave blank for dev mode">
+                    </div>
+                    <button class="btn btn-primary" id="save-settings">Save & Reconnect</button>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Current Thresholds</h3>
+                    <div class="thresholds-display" id="thresholds-display">
+                        <div class="threshold-item">
+                            <span>Alert Threshold</span>
+                            <span class="threshold-value" id="th-alert">—</span>
+                        </div>
+                        <div class="threshold-item">
+                            <span>SAR Review Threshold</span>
+                            <span class="threshold-value" id="th-sar">—</span>
+                        </div>
+                        <div class="threshold-item">
+                            <span>Auto-Block Threshold</span>
+                            <span class="threshold-value" id="th-block">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

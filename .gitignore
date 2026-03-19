@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data files (large, downloaded)
+data/raw/*.csv
+data/raw/*.zip
+data/processed/
+data/features/
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/features/.gitkeep
+
+# MLflow
+mlruns/
+mlflow/
+
+# Docker volumes
+postgres_data/
+neo4j_data/
+kafka_data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Coverage
+htmlcov/
+.coverage
+coverage.xml
+
+# pytest
+.pytest_cache/
+
+# Debug/test output files
+*.txt
+!requirements.txt
+
+# Model artifacts
+data/models/
+!data/models/.gitkeep
+
+# Chat history
+chat_gpt_chat_history

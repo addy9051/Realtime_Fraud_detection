@@ -1,0 +1,33 @@
+# Kafka Configuration
+# ====================
+
+broker:
+  bootstrap_servers: "localhost:9092"
+  security_protocol: "PLAINTEXT"
+
+topics:
+  transactions:
+    name: "aml.transactions"
+    partitions: 3
+    replication_factor: 1
+    retention_ms: 604800000  # 7 days
+
+  alerts:
+    name: "aml.alerts"
+    partitions: 1
+    replication_factor: 1
+    retention_ms: 2592000000  # 30 days
+
+producer:
+  acks: "all"
+  batch_size: 16384
+  linger_ms: 10
+  max_request_size: 1048576
+  compression_type: "gzip"
+
+consumer:
+  group_id: "aml-transaction-processor"
+  auto_offset_reset: "earliest"
+  enable_auto_commit: false
+  max_poll_records: 500
+  session_timeout_ms: 30000

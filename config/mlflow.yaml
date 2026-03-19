@@ -1,0 +1,16 @@
+# MLflow Configuration
+# =====================
+
+tracking:
+  uri: "http://localhost:5000"
+  experiment_name: "aml-detection"
+  artifact_location: "./data/mlflow-artifacts"
+
+registry:
+  model_name: "aml-ensemble"
+  stage: "Staging"  # None | Staging | Production | Archived
+
+logging:
+  log_models: true
+  log_input_examples: true
+  log_model_signatures: true

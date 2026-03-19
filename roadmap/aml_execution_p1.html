@@ -1,0 +1,119 @@
+
+<style>
+.phase-card { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px 20px; margin-bottom: 12px; }
+.phase-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.phase-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+.phase-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+.phase-duration { font-size: 12px; color: var(--color-text-secondary); margin-left: auto; }
+.task-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.task-item { font-size: 12px; color: var(--color-text-secondary); display: flex; gap: 7px; align-items: flex-start; line-height: 1.5; }
+.task-dot { width: 5px; height: 5px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.deliverable { font-size: 11px; border-top: 0.5px solid var(--color-border-tertiary); padding-top: 8px; margin-top: 8px; color: var(--color-text-tertiary); }
+.deliverable strong { color: var(--color-text-secondary); font-weight: 500; }
+</style>
+
+<div style="padding: 4px 0;">
+
+<div class="phase-card">
+  <div class="phase-header">
+    <span class="phase-badge" style="background:#E1F5EE;color:#0F6E56;">Phase 1</span>
+    <span class="phase-title">Foundation — data &amp; infrastructure setup</span>
+    <span class="phase-duration">Weeks 1–4</span>
+  </div>
+  <div class="task-grid">
+    <div class="task-item"><span class="task-dot" style="background:#1D9E75"></span>Download IBM AML-Data, AMLNet, PaySim, Elliptic datasets</div>
+    <div class="task-item"><span class="task-dot" style="background:#1D9E75"></span>Set up Apache Kafka for real-time transaction streaming</div>
+    <div class="task-item"><span class="task-dot" style="background:#1D9E75"></span>Deploy Apache Flink / Spark Streaming for event processing</div>
+    <div class="task-item"><span class="task-dot" style="background:#1D9E75"></span>Establish data lake (S3 / Azure Data Lake) + feature store</div>
+    <div class="task-item"><span class="task-dot" style="background:#1D9E75"></span>Configure MLflow / Weights &amp; Biases for experiment tracking</div>
+    <div class="task-item"><span class="task-dot" style="background:#1D9E75"></span>Set up PostgreSQL / Neo4j for transaction graph storage</div>
+  </div>
+  <div class="deliverable"><strong>Deliverables:</strong> Streaming data pipeline live · Feature store populated · Experiment tracking configured</div>
+</div>
+
+<div class="phase-card">
+  <div class="phase-header">
+    <span class="phase-badge" style="background:#EEEDFE;color:#3C3489;">Phase 2</span>
+    <span class="phase-title">Feature engineering &amp; EDA</span>
+    <span class="phase-duration">Weeks 5–8</span>
+  </div>
+  <div class="task-grid">
+    <div class="task-item"><span class="task-dot" style="background:#534AB7"></span>Handle severe class imbalance (SMOTE, cost-sensitive learning)</div>
+    <div class="task-item"><span class="task-dot" style="background:#534AB7"></span>Engineer transaction velocity, round-trip, layering features</div>
+    <div class="task-item"><span class="task-dot" style="background:#534AB7"></span>Build graph features: PageRank, betweenness centrality, clustering</div>
+    <div class="task-item"><span class="task-dot" style="background:#534AB7"></span>Geo-risk scoring (high-risk country flags, FATF blacklists)</div>
+    <div class="task-item"><span class="task-dot" style="background:#534AB7"></span>Temporal pattern extraction (burst activity, time-of-day)</div>
+    <div class="task-item"><span class="task-dot" style="background:#534AB7"></span>Real-time feature computation via Kafka Streams</div>
+  </div>
+  <div class="deliverable"><strong>Deliverables:</strong> Feature engineering notebook · Real-time feature pipeline · EDA report</div>
+</div>
+
+<div class="phase-card">
+  <div class="phase-header">
+    <span class="phase-badge" style="background:#E6F1FB;color:#0C447C;">Phase 3</span>
+    <span class="phase-title">ML model development &amp; training</span>
+    <span class="phase-duration">Weeks 9–14</span>
+  </div>
+  <div class="task-grid">
+    <div class="task-item"><span class="task-dot" style="background:#185FA5"></span>Train XGBoost / Random Forest as baseline classifiers</div>
+    <div class="task-item"><span class="task-dot" style="background:#185FA5"></span>Train Graph Neural Network (GNN / EvolveGCN) on transaction graph</div>
+    <div class="task-item"><span class="task-dot" style="background:#185FA5"></span>Build Autoencoder for unsupervised anomaly detection</div>
+    <div class="task-item"><span class="task-dot" style="background:#185FA5"></span>Train Transformer / LSTM for sequential transaction patterns</div>
+    <div class="task-item"><span class="task-dot" style="background:#185FA5"></span>Hyperparameter tuning (Optuna) · Cross-validation</div>
+    <div class="task-item"><span class="task-dot" style="background:#185FA5"></span>XAI integration: SHAP values for model explainability</div>
+  </div>
+  <div class="deliverable"><strong>Deliverables:</strong> 4 trained model variants · SHAP explanations · Model performance benchmarks (F1, AUC-PR)</div>
+</div>
+
+<div class="phase-card">
+  <div class="phase-header">
+    <span class="phase-badge" style="background:#FAEEDA;color:#633806;">Phase 4</span>
+    <span class="phase-title">Ensemble scoring &amp; risk engine</span>
+    <span class="phase-duration">Weeks 15–17</span>
+  </div>
+  <div class="task-grid">
+    <div class="task-item"><span class="task-dot" style="background:#BA7517"></span>Build weighted ensemble combining all 4 model outputs</div>
+    <div class="task-item"><span class="task-dot" style="background:#BA7517"></span>Calibrate risk score (0–100) with threshold optimisation</div>
+    <div class="task-item"><span class="task-dot" style="background:#BA7517"></span>Reduce false positive rate below 2% (AML industry benchmark)</div>
+    <div class="task-item"><span class="task-dot" style="background:#BA7517"></span>Deploy ensemble via FastAPI for sub-100ms inference</div>
+    <div class="task-item"><span class="task-dot" style="background:#BA7517"></span>Integrate rule-based AML rules as override layer</div>
+    <div class="task-item"><span class="task-dot" style="background:#BA7517"></span>A/B test against legacy rule-based system</div>
+  </div>
+  <div class="deliverable"><strong>Deliverables:</strong> Risk scoring API · Alert thresholds · A/B testing results</div>
+</div>
+
+<div class="phase-card">
+  <div class="phase-header">
+    <span class="phase-badge" style="background:#FAECE7;color:#712B13;">Phase 5</span>
+    <span class="phase-title">AI strategy agent development</span>
+    <span class="phase-duration">Weeks 18–22</span>
+  </div>
+  <div class="task-grid">
+    <div class="task-item"><span class="task-dot" style="background:#D85A30"></span>Build LLM agent (Claude / GPT-4o) with tool-calling for alert triage</div>
+    <div class="task-item"><span class="task-dot" style="background:#D85A30"></span>Auto-generate SAR (Suspicious Activity Report) drafts</div>
+    <div class="task-item"><span class="task-dot" style="background:#D85A30"></span>Regulatory Q&amp;A: query FATF guidelines, local AML laws</div>
+    <div class="task-item"><span class="task-dot" style="background:#D85A30"></span>Analyst copilot: natural language queries over transaction data</div>
+    <div class="task-item"><span class="task-dot" style="background:#D85A30"></span>Strategy recommendations: patterns, typologies, red flag rules</div>
+    <div class="task-item"><span class="task-dot" style="background:#D85A30"></span>Human-in-the-loop workflow for high-severity alerts</div>
+  </div>
+  <div class="deliverable"><strong>Deliverables:</strong> AI agent API · SAR auto-drafting · Analyst dashboard with copilot</div>
+</div>
+
+<div class="phase-card">
+  <div class="phase-header">
+    <span class="phase-badge" style="background:#F1EFE8;color:#444441;">Phase 6</span>
+    <span class="phase-title">Production deployment &amp; MLOps</span>
+    <span class="phase-duration">Weeks 23–26</span>
+  </div>
+  <div class="task-grid">
+    <div class="task-item"><span class="task-dot" style="background:#5F5E5A"></span>Deploy on Kubernetes with auto-scaling for peak transaction loads</div>
+    <div class="task-item"><span class="task-dot" style="background:#5F5E5A"></span>Set up model monitoring: data drift, concept drift detection</div>
+    <div class="task-item"><span class="task-dot" style="background:#5F5E5A"></span>Automated retraining pipeline triggered by drift alerts</div>
+    <div class="task-item"><span class="task-dot" style="background:#5F5E5A"></span>Audit trail &amp; model versioning for regulatory compliance</div>
+    <div class="task-item"><span class="task-dot" style="background:#5F5E5A"></span>Penetration testing, GDPR / DPDP data compliance review</div>
+    <div class="task-item"><span class="task-dot" style="background:#5F5E5A"></span>Integration with core banking system / payment gateway APIs</div>
+  </div>
+  <div class="deliverable"><strong>Deliverables:</strong> Production-grade system · Monitoring dashboards · Compliance documentation</div>
+</div>
+
+</div>
