@@ -272,7 +272,6 @@ class StreamProcessor:
         window_start = current_tx.timestamp - self.FAN_IN_WINDOW
         recent_senders = set()
         total = 0.0
-        tx_ids = []
 
         for sender_id, amount in receiver.received_from.items():
             recent_senders.add(sender_id)
@@ -385,7 +384,7 @@ def main(mode: str, sample: int):
             )
 
     summary = processor.get_summary()
-    console.print(f"\n[bold]📊 Pattern Detection Summary[/]")
+    console.print("\n[bold]📊 Pattern Detection Summary[/]")
     for pattern, count in sorted(summary.items()):
         console.print(f"  {pattern}: {count}")
     console.print(f"  Total matches: {len(processor.get_all_matches())}")

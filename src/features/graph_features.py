@@ -12,9 +12,7 @@ Features are computed per-account (node-level) and capture:
 
 from __future__ import annotations
 
-from typing import Optional
 
-import numpy as np
 import pandas as pd
 from rich.console import Console
 
@@ -128,7 +126,6 @@ def compute_community_features(G) -> pd.DataFrame:
         - community_size: Number of nodes in the same community
         - inter_community_ratio: Fraction of edges going to other communities
     """
-    import networkx as nx
 
     # Louvain requires undirected graph
     G_undirected = G.to_undirected()

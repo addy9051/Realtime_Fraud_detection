@@ -1,12 +1,11 @@
 """Tests for the ML models layer (Phase 3)."""
 
-import pytest
 import numpy as np
 import pandas as pd
 from sklearn.datasets import make_classification
 
-from src.models.base_model import AMLBaseModel, prepare_features
-from src.models.xgboost_model import XGBoostModel, RandomForestModel
+from src.models.base_model import prepare_features
+from src.models.xgboost_model import RandomForestModel
 from src.models.autoencoder import AutoencoderModel
 from src.models.sequence_model import SequenceModel
 
@@ -15,7 +14,7 @@ from src.models.sequence_model import SequenceModel
 
 def _make_dataset(n_samples=500, n_features=20, fraud_rate=0.05, seed=42):
     """Generate a synthetic classification dataset."""
-    n_fraud = int(n_samples * fraud_rate)
+    int(n_samples * fraud_rate)
     X, y = make_classification(
         n_samples=n_samples,
         n_features=n_features,
@@ -123,7 +122,7 @@ class TestAutoencoder:
     def test_train_on_legit_only(self):
         X, y = _make_dataset(500, fraud_rate=0.05)
         model = AutoencoderModel(epochs=10, encoding_dim=8)
-        metrics = model.train(X, y)
+        model.train(X, y)
         assert model.is_trained
         assert model.threshold > 0
 
@@ -157,7 +156,7 @@ class TestSequenceModel:
     def test_train_and_predict(self):
         X, y = _make_dataset(300, fraud_rate=0.1)
         model = SequenceModel(hidden_layers=[32, 16], epochs=20)
-        metrics = model.train(X, y)
+        model.train(X, y)
         assert model.is_trained
 
         probas = model.predict_proba(X)

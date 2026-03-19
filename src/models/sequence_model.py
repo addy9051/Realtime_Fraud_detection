@@ -91,7 +91,7 @@ class SequenceModel(AMLBaseModel):
         n_pos = y_train.sum()
         n_neg = len(y_train) - n_pos
         weight_ratio = n_neg / max(n_pos, 1)
-        sample_weights = np.where(y_train == 1, weight_ratio, 1.0)
+        np.where(y_train == 1, weight_ratio, 1.0)
 
         self.model.fit(X_scaled, y_train)
 

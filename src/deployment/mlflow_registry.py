@@ -12,9 +12,8 @@ import os
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Optional
+from typing import Optional
 
-import yaml
 from rich.console import Console
 from rich.table import Table
 

@@ -1,7 +1,5 @@
 """Tests for the storage layer (PostgreSQL models, no DB connection required)."""
 
-import pytest
-from datetime import datetime
 
 from src.storage.models import (
     AccountRecord,

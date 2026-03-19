@@ -21,7 +21,7 @@ import click
 import yaml
 from rich.console import Console
 
-from src.ingestion.schema import Transaction, TransactionType
+from src.ingestion.schema import Transaction
 
 console = Console()
 
@@ -273,7 +273,7 @@ class TransactionConsumer:
 
     def _print_summary(self, elapsed: float):
         """Print consumption summary."""
-        console.print(f"\n[bold]📊 Consumer Summary[/]")
+        console.print("\n[bold]📊 Consumer Summary[/]")
         console.print(f"  Processed:       {self._processed:,}")
         console.print(f"  Fraud detected:  {self._fraud_count:,}")
         console.print(f"  Velocity alerts: {self._velocity_alerts:,}")

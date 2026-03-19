@@ -1,7 +1,6 @@
 """Tests for the data ingestion layer."""
 
 import pytest
-from datetime import datetime
 
 from src.ingestion.schema import (
     Account,

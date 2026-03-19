@@ -1,6 +1,5 @@
 """Tests for the feature engineering layer (Phase 2)."""
 
-import pytest
 import numpy as np
 import pandas as pd
 from datetime import datetime, timedelta
@@ -20,7 +19,6 @@ from src.features.graph_features import (
 )
 from src.features.behavioural_features import (
     compute_temporal_features,
-    compute_geo_risk_features,
     compute_recency_features,
 )
 from src.features.geo_risk_data import (

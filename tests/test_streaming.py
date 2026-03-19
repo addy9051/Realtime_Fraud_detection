@@ -1,6 +1,5 @@
 """Tests for the streaming layer (Kafka-independent)."""
 
-import pytest
 from datetime import datetime, timedelta
 
 from src.ingestion.schema import Transaction, TransactionType
@@ -64,7 +63,7 @@ class TestStreamProcessor:
                 amount=9500.0 + i * 100,  # $9500, $9600, $9700, $9800
                 timestamp=base_time + timedelta(hours=i),
             )
-            matches = processor.process_transaction(tx)
+            processor.process_transaction(tx)
 
         # The 3rd or 4th transaction should trigger structuring
         all_matches = processor.get_all_matches()
@@ -82,7 +81,7 @@ class TestStreamProcessor:
                 receiver=f"M{i:03d}",
                 timestamp=base_time + timedelta(minutes=i),
             )
-            matches = processor.process_transaction(tx)
+            processor.process_transaction(tx)
 
         all_matches = processor.get_all_matches()
         rapid = [m for m in all_matches if m.pattern_type == PatternType.RAPID_MOVEMENT]

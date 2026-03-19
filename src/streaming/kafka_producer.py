@@ -18,8 +18,6 @@ from typing import Optional
 import click
 import yaml
 from rich.console import Console
-from rich.live import Live
-from rich.table import Table
 
 from src.ingestion.schema import Transaction, TransactionEvent
 
@@ -101,7 +99,7 @@ class TransactionProducer:
         producer = self._get_producer()
         if producer is not None:
             try:
-                future = producer.send(
+                producer.send(
                     self.topic,
                     key=transaction.sender_id,
                     value=transaction.to_kafka_dict(),

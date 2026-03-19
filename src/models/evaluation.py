@@ -10,7 +10,6 @@ Usage:
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
 import click
 import numpy as np
@@ -69,9 +68,9 @@ class ModelBenchmark:
             random_state=random_state,
         )
 
-        console.print(f"\n[bold]═══════════════════════════════════════[/]")
-        console.print(f"[bold]  AML Model Benchmark[/]")
-        console.print(f"[bold]═══════════════════════════════════════[/]")
+        console.print("\n[bold]═══════════════════════════════════════[/]")
+        console.print("[bold]  AML Model Benchmark[/]")
+        console.print("[bold]═══════════════════════════════════════[/]")
         console.print(f"  Models: {len(self.models)}")
         console.print(f"  Train:  {len(X_train):,} | Test: {len(X_test):,}")
         console.print(f"  Fraud:  {y_arr.mean():.2%}\n")
@@ -88,7 +87,7 @@ class ModelBenchmark:
             model.model = model._build_model()
 
             # Train
-            train_metrics = model._train_impl(X_train, y_train, X_test, y_test)
+            model._train_impl(X_train, y_train, X_test, y_test)
             model.is_trained = True
 
             # Evaluate on test set
@@ -154,7 +153,7 @@ class ModelBenchmark:
                 f"{row['optimal_threshold']:.4f}",
             )
 
-        console.print(f"\n")
+        console.print("\n")
         console.print(table)
 
         return df
@@ -211,7 +210,7 @@ def main(input_path: str, output_dir: str, model_list: str, save: bool):
         benchmark.add_model(SequenceModel())
 
     # Run benchmark
-    results = benchmark.run_benchmark(X, y)
+    benchmark.run_benchmark(X, y)
 
     # Save results
     output_path = Path(output_dir)

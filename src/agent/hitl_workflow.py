@@ -150,7 +150,7 @@ class HITLWorkflow:
 
         case.audit_trail.append(AuditEntry(
             timestamp=datetime.utcnow().isoformat(),
-            action=f"STATUS_CHANGE",
+            action="STATUS_CHANGE",
             user=analyst_id,
             details=f"{old_status.value} → {new_status.value}. {notes}",
         ))

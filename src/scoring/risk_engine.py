@@ -190,7 +190,7 @@ class RiskEngine:
             "avg_risk_score": np.mean([a.risk_score for a in assessments]),
         }
 
-        console.print(f"\n[bold]📊 Alert Statistics[/]")
+        console.print("\n[bold]📊 Alert Statistics[/]")
         console.print(f"  Total:       {total:,}")
         console.print(f"  Alerts:      {alerts:,} ({stats['alert_rate']:.2%})")
         console.print(f"  Auto-blocks: {blocks:,}")

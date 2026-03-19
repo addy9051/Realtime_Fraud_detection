@@ -4,7 +4,7 @@ import pytest
 import numpy as np
 
 from src.scoring.ensemble import WeightedEnsemble
-from src.scoring.risk_engine import RiskEngine, RiskThresholds, RiskAssessment
+from src.scoring.risk_engine import RiskEngine, RiskAssessment
 from src.scoring.rule_overrides import AMLRuleEngine
 
 

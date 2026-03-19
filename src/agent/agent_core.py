@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Any, Callable, Optional
+from typing import Callable, Optional
 
 from rich.console import Console
 
@@ -408,7 +408,7 @@ flag for human review rather than making assumptions.
         if amount > 10000:
             indicators.append(f"Amount exceeds CTR threshold (${amount:,.2f})")
         if 7000 <= amount < 10000:
-            indicators.append(f"Possible structuring — amount near CTR threshold")
+            indicators.append("Possible structuring — amount near CTR threshold")
         if "SANCTIONS_HIT" in flags:
             indicators.append("Entity appears on sanctions list — IMMEDIATE ACTION")
         if "PEP_INVOLVED" in flags:

@@ -20,7 +20,6 @@ from typing import Generator, Optional
 import click
 import pandas as pd
 from rich.console import Console
-from rich.progress import track
 
 from src.ingestion.schema import Transaction, TransactionType
 
@@ -271,7 +270,7 @@ def load_as_dataframe(filepath: str | Path) -> pd.DataFrame:
 @click.option("--seed", "-s", default=42, type=int, help="Random seed")
 def main(output: str, num_records: int, fraud_rate: float, seed: int):
     """Generate synthetic PaySim-like AML transaction data."""
-    console.print(f"\n[bold]🏦 AML Synthetic Data Generator[/]")
+    console.print("\n[bold]🏦 AML Synthetic Data Generator[/]")
     console.print(f"  Records:    {num_records:,}")
     console.print(f"  Fraud rate: {fraud_rate:.1%}")
     console.print(f"  Seed:       {seed}")

@@ -11,11 +11,8 @@ from __future__ import annotations
 from typing import Optional
 
 import numpy as np
-import pandas as pd
 from rich.console import Console
 from rich.table import Table
-from sklearn.calibration import CalibratedClassifierCV
-from sklearn.isotonic import IsotonicRegression
 from sklearn.metrics import (
     f1_score,
     precision_score,

@@ -13,7 +13,6 @@ Feature categories:
 
 from __future__ import annotations
 
-from typing import Optional
 
 import numpy as np
 import pandas as pd
@@ -142,7 +141,7 @@ def compute_geo_risk_features(df: pd.DataFrame) -> pd.DataFrame:
         random.seed(42)
 
         # Simulate: 85% US, 10% other low-risk, 5% high-risk
-        countries = ["US"] * 85 + ["GB", "DE", "CA", "AU", "JP", "FR", "IN", "BR", "SG"] * 1 + [
+        ["US"] * 85 + ["GB", "DE", "CA", "AU", "JP", "FR", "IN", "BR", "SG"] * 1 + [
             "IR", "KP", "PK", "PA", "NG", "SS", "AF", "SY"
         ]
         # Enough to cover; we'll weight them

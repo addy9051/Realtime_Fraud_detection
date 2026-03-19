@@ -1,10 +1,8 @@
 """Tests for the deployment & MLOps layer (Phase 6)."""
 
-import json
 import os
 import tempfile
 import pytest
-from pathlib import Path
 
 from src.deployment.mlflow_registry import ModelRegistry, ModelVersion
 from src.deployment.monitoring import AMLMetrics, Counter, Histogram, Gauge
@@ -38,7 +36,7 @@ class TestModelRegistry:
         assert mv.version == 3
 
     def test_promote_to_staging(self):
-        mv = self.registry.register_model("xgb", "/tmp/m.pkl", {"f1": 0.9})
+        self.registry.register_model("xgb", "/tmp/m.pkl", {"f1": 0.9})
         promoted = self.registry.promote("xgb", 1, "Staging")
         assert promoted.stage == "Staging"
 

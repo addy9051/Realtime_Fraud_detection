@@ -9,7 +9,6 @@ Provides queryable reference material for regulatory Q&A.
 
 from __future__ import annotations
 
-from typing import Optional
 
 
 # ── FATF Knowledge Base ─────────────────────────────────────────────
@@ -234,7 +233,7 @@ class RegulatoryKB:
         """Compute relevance score for a regulation against a query."""
         score = 0
         title = content.get("title", "").lower()
-        summary = content.get("summary", "").lower()
+        content.get("summary", "").lower()
 
         # Keywords that map to topics
         keyword_map = {
